@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xbel version="1.0"
+      xmlns:bookmark="http://www.freedesktop.org/standards/desktop-bookmarks"
+      xmlns:mime="http://www.freedesktop.org/standards/shared-mime-info"
+>
+  <bookmark href="smb://192.168.0.200/" added="2026-10-11T10:22:19.967581Z" modified="2026-10-11T10:22:19.967583Z" visited="2026-10-11T10:22:19.967582Z">
+    <title>Windows shares on 192.168.0.200</title>
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <bookmark:applications>
+          <bookmark:application name="org.gnome.Nautilus" exec="&apos;org.gnome.Nautilus %u&apos;" modified="2026-10-11T10:22:19.967583Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="ftp://192.168.0.50/" added="2026-10-17T10:29:10.663764Z" modified="2026-10-17T10:29:10.663766Z" visited="2026-10-17T10:29:10.663765Z">
+    <title>/ on 192.168.0.50</title>
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <bookmark:applications>
+          <bookmark:application name="org.gnome.Nautilus" exec="&apos;org.gnome.Nautilus %u&apos;" modified="2026-10-17T10:29:10.663765Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="sftp://192.168.0.100/" added="2026-10-19T10:56:15.796472Z" modified="2026-10-19T10:56:15.796474Z" visited="2026-10-19T10:56:15.796472Z">
+    <title>/ on 192.168.0.100</title>
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <bookmark:applications>
+          <bookmark:application name="org.gnome.Nautilus" exec="&apos;org.gnome.Nautilus %u&apos;" modified="2026-10-19T10:56:15.796473Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="sftp://192.168.0.167/" added="2026-11-01T23:06:48.571008Z" modified="2026-11-01T23:06:48.571011Z" visited="2026-11-01T23:06:48.571010Z">
+    <title>/ on 192.168.0.167</title>
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <bookmark:applications>
+          <bookmark:application name="org.gnome.Nautilus" exec="&apos;org.gnome.Nautilus %u&apos;" modified="2026-11-01T23:06:48.571010Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="ftp://192.168.0.52/" added="2026-11-18T22:27:04.334185Z" modified="2026-11-18T22:27:04.334187Z" visited="2026-11-18T22:27:04.334186Z">
+    <title>/ on 192.168.0.52</title>
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <bookmark:applications>
+          <bookmark:application name="org.gnome.Nautilus" exec="&apos;org.gnome.Nautilus %u&apos;" modified="2026-11-18T22:27:04.334187Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="ftp://192.168.0.90:1337/" added="2026-11-23T11:15:09.774548Z" modified="2026-11-23T11:15:09.774550Z" visited="2026-11-23T11:15:09.774549Z">
+    <title>/ on 192.168.0.90:1337</title>
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <bookmark:applications>
+          <bookmark:application name="org.gnome.Nautilus" exec="&apos;org.gnome.Nautilus %u&apos;" modified="2026-11-23T11:15:09.774549Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+</xbel>

@@ -176,6 +176,70 @@ Variants {
             id: brightnessSetProc
         }
 
+        property string phoneState: "offline"
+        property string phoneModel: ""
+        property int phoneBattery: -1
+        property bool phoneCharging: false
+        property bool phoneAudio: false
+        property bool phoneFiles: false
+        property real phoneTempC: 0
+        property string phoneHosts: ""
+
+        Timer {
+            interval: 20000
+            running: true
+            repeat: true
+            triggeredOnStart: true
+            onTriggered: { phoneStatusProc.running = false; phoneStatusProc.running = true }
+        }
+
+        Process {
+            id: phoneStatusProc
+            command: [Quickshell.env("HOME") + "/.local/bin/phone-status"]
+            stdout: StdioCollector {
+                onStreamFinished: {
+                    var d = {}
+                    text.trim().split("\n").forEach(function(l) {
+                        var i = l.indexOf("=")
+                        if (i > 0) d[l.slice(0, i)] = l.slice(i + 1)
+                    })
+                    panel.phoneState = d.state || "offline"
+                    panel.phoneModel = d.model || ""
+                    panel.phoneBattery = d.battery !== undefined ? parseInt(d.battery) : -1
+                    panel.phoneCharging = d.charging === "1"
+                    panel.phoneAudio = d.audio === "1"
+                    panel.phoneFiles = d.files === "1"
+                    panel.phoneTempC = d.temp !== undefined ? parseFloat(d.temp) : 0
+                }
+            }
+        }
+
+        Process {
+            id: phoneHostsProc
+            running: true
+            command: ["bash", "-c", ". \"$HOME/.config/phone-cast.conf\"; echo \"$PHONE_HOSTS\""]
+            stdout: StdioCollector { onStreamFinished: panel.phoneHosts = text.trim() }
+        }
+
+        Process { id: phoneCastProc; command: [Quickshell.env("HOME") + "/.local/bin/phone-cast"] }
+        Process { id: phoneAudioProc; command: [Quickshell.env("HOME") + "/.local/bin/phone-audio"] }
+        Process { id: phoneFilesProc; command: [Quickshell.env("HOME") + "/.local/bin/phone-mount"] }
+        Process {
+            id: phoneSaveProc
+            onExited: { phoneHostsProc.running = false; phoneHostsProc.running = true
+                        phoneStatusProc.running = false; phoneStatusProc.running = true }
+        }
+
+        function savePhoneHosts(hosts) {
+            var clean = hosts.replace(/[^A-Za-z0-9. _-]/g, "").trim()
+            if (clean === "") return
+            phoneSaveProc.command = ["sed", "-i", "s|^PHONE_HOSTS=.*|PHONE_HOSTS=\"" + clean + "\"|",
+                                     Quickshell.env("HOME") + "/.config/phone-cast.conf"]
+            phoneSaveProc.running = false
+            phoneSaveProc.running = true
+        }
+
+
         function showBrightnessOsd() {
             if (!panel.brightnessAvailable) return
             if (!panel.brightnessOsdArmed) return
@@ -649,6 +713,22 @@ Variants {
             id: networkPopup
         }
 
+        PhonePopup {
+            id: phonePopup
+            state: panel.phoneState
+            model: panel.phoneModel
+            battery: panel.phoneBattery
+            charging: panel.phoneCharging
+            audioOn: panel.phoneAudio
+            filesOn: panel.phoneFiles
+            tempC: panel.phoneTempC
+            hosts: panel.phoneHosts
+            onCastClicked: { phoneCastProc.running = false; phoneCastProc.running = true }
+            onAudioClicked: { phoneAudioProc.running = false; phoneAudioProc.running = true }
+            onFilesClicked: { phoneFilesProc.running = false; phoneFilesProc.running = true }
+            onHostsSaved: hosts => panel.savePhoneHosts(hosts)
+        }
+
         CalendarPopup {
             id: calendarPopup
         }
@@ -950,6 +1030,45 @@ Variants {
                             var barBottom = barBg.mapToGlobal(0, barBg.height)
                             batteryPopup.open(center.x - batteryPopup.width / 2, barBottom.y + 6)
                         }
+                    }
+                }
+
+                GlowButton {
+                    id: phoneItem
+                    width: panel.phoneState === "connected" && !panel.isNarrow ? 66 : 39
+                    height: 34
+                    anchors.verticalCenter: parent.verticalCenter
+                    Behavior on width { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
+
+                    Row {
+                        anchors.centerIn: parent
+                        spacing: 6
+
+                        Text {
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: "󰄜"
+                            font.pixelSize: 16
+                            color: phoneItem.hovered ? "#ffffff"
+                                 : panel.phoneState === "connected" ? "#39c5bb"
+                                 : panel.phoneState === "reachable" ? "#e0b050" : "#555555"
+                            Behavior on color { ColorAnimation { duration: 130 } }
+                        }
+
+                        Text {
+                            anchors.verticalCenter: parent.verticalCenter
+                            visible: panel.phoneState === "connected" && !panel.isNarrow
+                            text: panel.phoneBattery + "%"
+                            color: phoneItem.hovered ? "#ffffff" : "#999999"
+                            font.pixelSize: 11; font.family: "monospace"
+                        }
+                    }
+
+                    onClicked: {
+                        phoneStatusProc.running = false
+                        phoneStatusProc.running = true
+                        var center = mapToGlobal(width / 2, 0)
+                        var barBottom = barBg.mapToGlobal(0, barBg.height)
+                        phonePopup.open(center.x - phonePopup.width / 2, barBottom.y + 6)
                     }
                 }
 

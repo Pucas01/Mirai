@@ -30,3 +30,10 @@ if status is-interactive
         ff
     end
 end
+
+# pnpm
+set -gx PNPM_HOME '/home/pucas01/.local/share/pnpm'
+if test "$PATH[1]" != "$PNPM_HOME/bin"
+  set -gx PATH "$PNPM_HOME/bin" $PATH
+end
+# pnpm end
